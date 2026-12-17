@@ -3,35 +3,35 @@
 @tailwind utilities;
 
 :root {
-  --background: 224 71% 4%;
-  --foreground: 213 31% 91%;
+  --background: 0 0% 4%;
+  --foreground: 0 0% 95%;
 
-  --card: 224 71% 7%;
-  --card-foreground: 213 31% 91%;
+  --card: 0 0% 8%;
+  --card-foreground: 0 0% 95%;
 
-  --popover: 224 71% 7%;
-  --popover-foreground: 213 31% 91%;
+  --popover: 0 0% 8%;
+  --popover-foreground: 0 0% 95%;
 
-  --primary: 263 70% 58%;
-  --primary-foreground: 210 40% 98%;
+  --primary: 217 91% 60%;
+  --primary-foreground: 0 0% 100%;
 
-  --secondary: 222 47% 14%;
-  --secondary-foreground: 210 40% 98%;
+  --secondary: 0 0% 12%;
+  --secondary-foreground: 0 0% 95%;
 
-  --muted: 223 47% 11%;
-  --muted-foreground: 215 20% 65%;
+  --muted: 0 0% 12%;
+  --muted-foreground: 0 0% 60%;
 
   --accent: 217 91% 60%;
-  --accent-foreground: 210 40% 98%;
+  --accent-foreground: 0 0% 100%;
 
   --destructive: 0 63% 31%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive-foreground: 0 0% 98%;
 
-  --border: 216 34% 17%;
-  --input: 216 34% 17%;
-  --ring: 263 70% 58%;
+  --border: 0 0% 16%;
+  --input: 0 0% 16%;
+  --ring: 217 91% 60%;
 
-  --radius: 0.75rem;
+  --radius: 0.5rem;
 }
 
 body {
@@ -41,32 +41,10 @@ body {
   overflow-x: hidden;
 }
 
-/* Glassmorphism helpers */
-.glass-panel {
-  background: rgba(15, 23, 42, 0.7);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
 }
-
-.glass-panel-hover {
-  transition: all 0.25s ease;
-}
-.glass-panel-hover:hover {
-  border-color: rgba(168, 85, 247, 0.4);
-  transform: translateY(-2px);
-  box-shadow: 0 10px 30px -10px rgba(168, 85, 247, 0.2);
-}
-
-.gradient-text {
-  background: linear-gradient(135deg, #a855f7 0%, #38bdf8 50%, #34d399 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.gradient-border {
-  position: relative;
-  background: linear-gradient(60deg, #9333ea, #3b82f6, #10b981);
-  padding: 1px;
-  border-radius: var(--radius);
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

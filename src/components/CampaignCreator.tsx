@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { Campaign, PlatformType } from '@/types';
-import { Sparkles, Wand2, Search, Sliders, DollarSign, MapPin, Check, Youtube, Instagram } from 'lucide-react';
+import { Wand2, Search, DollarSign, MapPin } from 'lucide-react';
 
 interface CampaignCreatorProps {
   onSearch: (campaign: Campaign) => void;
@@ -11,7 +11,7 @@ interface CampaignCreatorProps {
 
 const PRESETS = [
   {
-    label: '🌱 Vegan Pet Snacks (Austin)',
+    label: 'Vegan Pet Snacks (Austin)',
     title: 'Organic Vegan Dog Dental Treats',
     desc: 'Handmade, eco-friendly vegan dental chew treats made with pea protein and mint in Austin, TX. Biodegradable packaging, zero artificial ingredients.',
     niches: ['Pets', 'Sustainability', 'Vegan Living'],
@@ -21,7 +21,7 @@ const PRESETS = [
     deliverables: '1 60s Reel/TikTok showing dog taste test + 1 Story slide with promo code BARK20',
   },
   {
-    label: '☕ Specialty Coffee (Denver)',
+    label: 'Specialty Coffee (Denver)',
     title: 'Single-Origin Ethiopian Cold Brew Roasters',
     desc: 'Artisanal micro-roastery specializing in single-origin light roasts for pour-over and cold brew. Transparent direct trade sourcing.',
     niches: ['Coffee & Beverage', 'Food & Dining', 'Kitchen Gadgets'],
@@ -31,7 +31,7 @@ const PRESETS = [
     deliverables: '1 YouTube Short brewing recipe + 1 Instagram Reel tagging our roastery',
   },
   {
-    label: '💻 Dev Productivity App',
+    label: 'Dev Productivity App',
     title: 'FocusFlow: Minimalist Pomodoro & Git Tracker',
     desc: 'Lightweight desktop app for software engineers and remote workers that syncs GitHub issues with 25-minute deep work intervals.',
     niches: ['Tech & Gadgets', 'Productivity', 'Remote Work', 'SaaS Tools'],
@@ -41,7 +41,7 @@ const PRESETS = [
     deliverables: '1 60s desk setup screen demo + 1 link in bio with coupon code FLOW30',
   },
   {
-    label: '✨ Hypoallergenic Barrier Cream',
+    label: 'Barrier Cream (Chicago)',
     title: 'Ceramide Barrier Recovery Balm',
     desc: 'Fragrance-free, dermatologist-formulated soothing balm for eczema-prone and sensitive skin. Zero parabens or essential oils.',
     niches: ['Skincare', 'Clean Beauty', 'Dermatology & Science'],
@@ -77,7 +77,7 @@ export const CampaignCreator: React.FC<CampaignCreatorProps> = ({ onSearch, isLo
     setLocation(preset.location);
     setBudget(preset.budget);
     setDeliverables(preset.deliverables);
-    setAiTip(`Applied preset: ${preset.label}`);
+    setAiTip(`Loaded example brief: ${preset.label}`);
   };
 
   const handleAiEnhance = async () => {
@@ -96,7 +96,7 @@ export const CampaignCreator: React.FC<CampaignCreatorProps> = ({ onSearch, isLo
         setNichesInput(enh.suggestedNiches.join(', '));
         setDeliverables(enh.suggestedDeliverables);
         setBudget(enh.recommendedBudgetMin || 75);
-        setAiTip(`✨ AI Insight: Recommended micro-budget ($${enh.recommendedBudgetMin}-$${enh.recommendedBudgetMax}). Target persona: ${enh.targetAudienceSummary}`);
+        setAiTip(`Suggested budget: $${enh.recommendedBudgetMin}–$${enh.recommendedBudgetMax}. Target audience: ${enh.targetAudienceSummary}`);
       }
     } catch (err) {
       console.error(err);
@@ -135,269 +135,244 @@ export const CampaignCreator: React.FC<CampaignCreatorProps> = ({ onSearch, isLo
   };
 
   return (
-    <div className="glass-panel rounded-2xl p-6 lg:p-8 border border-slate-800 shadow-2xl relative overflow-hidden">
+    <div className="bg-neutral-900 rounded-xl p-5 sm:p-6 border border-neutral-800">
       
-      {/* Decorative Glow */}
-      <div className="absolute -top-24 -right-24 w-72 h-72 bg-purple-600/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-72 h-72 bg-cyan-600/10 rounded-full blur-3xl pointer-events-none" />
+      {/* Header */}
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5 pb-4 border-b border-neutral-800">
+        <div>
+          <h2 className="text-base font-semibold text-white">
+            Campaign Brief
+          </h2>
+          <p className="text-xs text-neutral-400 mt-0.5">
+            Fill in your product details and budget to rank matching creators.
+          </p>
+        </div>
 
-      <div className="relative z-10">
+        {/* Quick Presets */}
+        <div className="flex flex-wrap items-center gap-1.5">
+          <span className="text-xs text-neutral-500 mr-1">Examples:</span>
+          {PRESETS.map((p, idx) => (
+            <button
+              key={idx}
+              type="button"
+              onClick={() => applyPreset(p)}
+              className="text-xs px-2.5 py-1 rounded-md bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 text-neutral-300 transition-colors"
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Form */}
+      <form onSubmit={handleSubmit} className="space-y-4">
         
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white flex items-center gap-2">
-              <span>Smart Campaign Matchmaker</span>
-              <span className="text-xs px-2.5 py-1 rounded-full bg-gradient-to-r from-purple-500/20 to-cyan-500/20 border border-purple-500/30 text-purple-300 font-mono">
-                RAG Engine
-              </span>
-            </h2>
-            <p className="text-sm text-slate-400 mt-1">
-              Describe your startup product in plain words. Our vector matchmaker finds nano-creators with the right audience, location, and micro-rate.
-            </p>
+            <label className="block text-xs font-medium text-neutral-300 mb-1">
+              Business / Brand Name
+            </label>
+            <input
+              type="text"
+              value={businessName}
+              onChange={e => setBusinessName(e.target.value)}
+              required
+              className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-white text-sm focus:outline-none focus:border-blue-500"
+              placeholder="e.g. GreenBite Botanicals"
+            />
           </div>
-
-          {/* Quick Presets */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            <span className="text-xs font-medium text-slate-400 mr-1">Demo Briefs:</span>
-            {PRESETS.map((p, idx) => (
-              <button
-                key={idx}
-                type="button"
-                onClick={() => applyPreset(p)}
-                className="text-xs px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/60 text-slate-300 hover:text-white transition-all shadow-sm"
-              >
-                {p.label}
-              </button>
-            ))}
+          <div>
+            <label className="block text-xs font-medium text-neutral-300 mb-1">
+              Campaign Title
+            </label>
+            <input
+              type="text"
+              value={title}
+              onChange={e => setTitle(e.target.value)}
+              required
+              className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-white text-sm focus:outline-none focus:border-blue-500"
+              placeholder="e.g. Eco Dog Dental Treats Launch"
+            />
           </div>
         </div>
 
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-5">
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider">
-                Small Business / Startup Name
-              </label>
-              <input
-                type="text"
-                value={businessName}
-                onChange={e => setBusinessName(e.target.value)}
-                required
-                className="w-full px-3.5 py-2.5 bg-slate-900/80 border border-slate-700/80 rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
-                placeholder="e.g. BarkPure Botanicals"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider">
-                Campaign Headline
-              </label>
-              <input
-                type="text"
-                value={title}
-                onChange={e => setTitle(e.target.value)}
-                required
-                className="w-full px-3.5 py-2.5 bg-slate-900/80 border border-slate-700/80 rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all"
-                placeholder="e.g. Eco Dog Dental Treats Launch"
-              />
-            </div>
-          </div>
-
-          {/* Product Description with AI Enhance */}
-          <div>
-            <div className="flex items-center justify-between mb-1.5">
-              <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                Product Description & Value Proposition (Input for RAG Vector Search)
-              </label>
-              <button
-                type="button"
-                onClick={handleAiEnhance}
-                disabled={isEnhancing || !description}
-                className="flex items-center gap-1.5 text-xs text-purple-400 hover:text-purple-300 bg-purple-500/10 hover:bg-purple-500/20 px-2.5 py-1 rounded-md border border-purple-500/30 transition-all"
-              >
-                <Wand2 className={`w-3.5 h-3.5 ${isEnhancing ? 'animate-spin' : ''}`} />
-                <span>{isEnhancing ? 'Gemini Enhancing...' : 'AI Enhance Brief'}</span>
-              </button>
-            </div>
-            <textarea
-              rows={3}
-              value={description}
-              onChange={e => setDescription(e.target.value)}
-              required
-              className="w-full px-3.5 py-2.5 bg-slate-900/80 border border-slate-700/80 rounded-xl text-white text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 transition-all resize-y"
-              placeholder="Describe what your product is, who it is for, ingredients/features, location, and why it stands out..."
-            />
-            {aiTip && (
-              <div className="mt-2 text-xs text-purple-300 bg-purple-950/40 border border-purple-500/20 p-2.5 rounded-lg flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-purple-400 flex-shrink-0" />
-                <span>{aiTip}</span>
-              </div>
-            )}
-          </div>
-
-          {/* Row of Controls: Budget, Platforms, Location */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-            
-            {/* Micro-Budget Slider */}
-            <div className="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-semibold text-slate-300 uppercase tracking-wider flex items-center gap-1">
-                  <DollarSign className="w-3.5 h-3.5 text-emerald-400" />
-                  Budget / Post
-                </span>
-                <span className="text-base font-bold text-emerald-400">${budget} USD</span>
-              </div>
-              <input
-                type="range"
-                min={20}
-                max={250}
-                step={5}
-                value={budget}
-                onChange={e => setBudget(Number(e.target.value))}
-                className="w-full accent-emerald-500 cursor-pointer"
-              />
-              <div className="flex justify-between text-[10px] text-slate-500 mt-1">
-                <span>$20 (Nano/Barter)</span>
-                <span>$100</span>
-                <span>$250 (Micro max)</span>
-              </div>
-            </div>
-
-            {/* Target Platforms */}
-            <div className="bg-slate-900/60 p-4 rounded-xl border border-slate-800">
-              <span className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2.5">
-                Target Platforms
-              </span>
-              <div className="flex items-center gap-2">
-                {(['instagram', 'tiktok', 'youtube', 'facebook'] as PlatformType[]).map(p => {
-                  const active = targetPlatforms.includes(p);
-                  return (
-                    <button
-                      key={p}
-                      type="button"
-                      onClick={() => togglePlatform(p)}
-                      className={`flex-1 py-1.5 px-2 rounded-lg text-xs font-medium capitalize border transition-all text-center ${
-                        active
-                          ? 'bg-purple-600/30 border-purple-500 text-purple-200'
-                          : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
-                      }`}
-                    >
-                      {p === 'youtube' ? 'YT' : p === 'instagram' ? 'IG' : p === 'tiktok' ? 'TikTok' : 'FB'}
-                    </button>
-                  );
-                })}
-              </div>
-              <p className="text-[10px] text-slate-500 mt-2">Filter creators by active channels</p>
-            </div>
-
-            {/* Location Targeting */}
-            <div className="bg-slate-900/60 p-4 rounded-xl border border-slate-800 flex flex-col justify-between">
-              <div>
-                <span className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 flex items-center justify-between">
-                  <span className="flex items-center gap-1">
-                    <MapPin className="w-3.5 h-3.5 text-cyan-400" />
-                    Target Geography
-                  </span>
-                  {location && location.toLowerCase() !== 'any' && (
-                    <span className="text-[10px] text-emerald-400 font-mono font-semibold">Active Filter</span>
-                  )}
-                </span>
-                <input
-                  type="text"
-                  list="popular-locations"
-                  value={location}
-                  onChange={e => setLocation(e.target.value)}
-                  placeholder="e.g. Austin, Texas or Denver, Colorado"
-                  className="w-full px-3 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-white text-xs focus:outline-none focus:ring-1 focus:ring-cyan-500"
-                />
-                <datalist id="popular-locations">
-                  <option value="Austin, Texas" />
-                  <option value="Denver, Colorado" />
-                  <option value="Seattle, Washington" />
-                  <option value="Chicago, Illinois" />
-                  <option value="Brooklyn, New York" />
-                  <option value="San Francisco, California" />
-                  <option value="Portland, Oregon" />
-                  <option value="Atlanta, Georgia" />
-                  <option value="Columbus, Ohio" />
-                  <option value="Salt Lake City, Utah" />
-                  <option value="San Jose, California" />
-                  <option value="Worldwide" />
-                </datalist>
-
-                {/* Quick City Selector Pills */}
-                <div className="flex flex-wrap items-center gap-1 mt-2">
-                  {['Austin, TX', 'Denver, CO', 'Seattle, WA', 'Chicago, IL', 'New York, NY', 'Any'].map(city => (
-                    <button
-                      key={city}
-                      type="button"
-                      onClick={() => setLocation(city === 'Any' ? 'Any' : city.replace(', TX', ', Texas').replace(', CO', ', Colorado').replace(', WA', ', Washington').replace(', IL', ', Illinois').replace(', NY', ', New York'))}
-                      className="text-[10px] px-2 py-0.5 rounded bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors"
-                    >
-                      {city}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <p className="text-[10px] text-slate-500 mt-2">Boosts local creators to #1 rank</p>
-            </div>
-
-          </div>
-
-          {/* Deliverables & Niches */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider">
-                Niches & Keywords (Comma-separated)
-              </label>
-              <input
-                type="text"
-                value={nichesInput}
-                onChange={e => setNichesInput(e.target.value)}
-                className="w-full px-3.5 py-2 bg-slate-900/80 border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-purple-500"
-                placeholder="e.g. Pets, Sustainability, Dog Health, Austin"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1.5 uppercase tracking-wider">
-                Deliverables Required
-              </label>
-              <input
-                type="text"
-                value={deliverables}
-                onChange={e => setDeliverables(e.target.value)}
-                className="w-full px-3.5 py-2 bg-slate-900/80 border border-slate-700/80 rounded-xl text-white text-xs focus:outline-none focus:ring-2 focus:ring-purple-500"
-                placeholder="e.g. 1 60s Reel/TikTok + 1 Story link"
-              />
-            </div>
-          </div>
-
-          {/* Submit Search Button */}
-          <div className="pt-2">
+        {/* Product Description */}
+        <div>
+          <div className="flex items-center justify-between mb-1">
+            <label className="block text-xs font-medium text-neutral-300">
+              Product Description
+            </label>
             <button
-              type="submit"
-              disabled={isLoading}
-              className="w-full py-3.5 px-6 rounded-xl font-bold text-sm bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-500 hover:from-purple-500 hover:via-indigo-500 hover:to-cyan-400 text-white shadow-xl shadow-purple-600/25 flex items-center justify-center gap-2 transition-all transform active:scale-[0.99] disabled:opacity-50"
+              type="button"
+              onClick={handleAiEnhance}
+              disabled={isEnhancing || !description}
+              className="flex items-center gap-1.5 text-xs text-blue-400 hover:text-blue-300 bg-neutral-950 hover:bg-neutral-800 border border-neutral-800 px-2.5 py-1 rounded-md transition-colors disabled:opacity-50"
             >
-              {isLoading ? (
-                <>
-                  <Sparkles className="w-4 h-4 animate-spin text-white" />
-                  <span>Computing Vector Similarity & Ranking Creators...</span>
-                </>
-              ) : (
-                <>
-                  <Search className="w-4 h-4 text-white" />
-                  <span>Execute RAG Search & Match Creators</span>
-                </>
-              )}
+              <Wand2 className={`w-3.5 h-3.5 ${isEnhancing ? 'animate-spin' : ''}`} />
+              <span>{isEnhancing ? 'Suggesting...' : 'Suggest Niches & Budget'}</span>
             </button>
           </div>
+          <textarea
+            rows={3}
+            value={description}
+            onChange={e => setDescription(e.target.value)}
+            required
+            className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-white text-sm focus:outline-none focus:border-blue-500 resize-y"
+            placeholder="Describe what your product is, who it is for, and what makes it stand out..."
+          />
+          {aiTip && (
+            <p className="mt-1.5 text-xs text-blue-300 bg-blue-950/50 border border-blue-800/60 px-3 py-2 rounded-lg">
+              {aiTip}
+            </p>
+          )}
+        </div>
 
-        </form>
+        {/* Row of Controls: Budget, Platforms, Location */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+          
+          {/* Budget Slider */}
+          <div className="bg-neutral-950 p-3.5 rounded-lg border border-neutral-800">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-medium text-neutral-300 flex items-center gap-1">
+                <DollarSign className="w-3.5 h-3.5 text-blue-500" />
+                Budget per post
+              </span>
+              <span className="text-sm font-semibold text-blue-400 tabular-nums">${budget}</span>
+            </div>
+            <input
+              type="range"
+              min={20}
+              max={250}
+              step={5}
+              value={budget}
+              onChange={e => setBudget(Number(e.target.value))}
+              className="w-full accent-blue-500 cursor-pointer"
+            />
+            <div className="flex justify-between text-[11px] text-neutral-500 mt-1">
+              <span>$20</span>
+              <span>$100</span>
+              <span>$250</span>
+            </div>
+          </div>
 
-      </div>
+          {/* Target Platforms */}
+          <div className="bg-neutral-950 p-3.5 rounded-lg border border-neutral-800">
+            <span className="block text-xs font-medium text-neutral-300 mb-2">
+              Platforms
+            </span>
+            <div className="flex items-center gap-1.5">
+              {(['instagram', 'tiktok', 'youtube', 'facebook'] as PlatformType[]).map(p => {
+                const active = targetPlatforms.includes(p);
+                return (
+                  <button
+                    key={p}
+                    type="button"
+                    onClick={() => togglePlatform(p)}
+                    className={`flex-1 py-1.5 px-2 rounded-md text-xs font-medium border transition-colors text-center ${
+                      active
+                        ? 'bg-blue-600 border-blue-600 text-white'
+                        : 'bg-neutral-900 border-neutral-800 text-neutral-400 hover:text-neutral-200 hover:border-neutral-700'
+                    }`}
+                  >
+                    {p === 'youtube' ? 'YT' : p === 'instagram' ? 'IG' : p === 'tiktok' ? 'TikTok' : 'FB'}
+                  </button>
+                );
+              })}
+            </div>
+            <p className="text-[11px] text-neutral-500 mt-2">Select one or more channels</p>
+          </div>
+
+          {/* Location Targeting */}
+          <div className="bg-neutral-950 p-3.5 rounded-lg border border-neutral-800 flex flex-col justify-between">
+            <div>
+              <div className="flex items-center justify-between mb-1.5">
+                <span className="text-xs font-medium text-neutral-300 flex items-center gap-1">
+                  <MapPin className="w-3.5 h-3.5 text-blue-500" />
+                  Target Location
+                </span>
+              </div>
+              <input
+                type="text"
+                list="popular-locations"
+                value={location}
+                onChange={e => setLocation(e.target.value)}
+                placeholder="e.g. Austin, Texas"
+                className="w-full px-2.5 py-1.5 bg-neutral-900 border border-neutral-800 rounded-md text-white text-xs focus:outline-none focus:border-blue-500"
+              />
+              <datalist id="popular-locations">
+                <option value="Austin, Texas" />
+                <option value="Denver, Colorado" />
+                <option value="Seattle, Washington" />
+                <option value="Chicago, Illinois" />
+                <option value="Brooklyn, New York" />
+                <option value="San Francisco, California" />
+                <option value="Portland, Oregon" />
+                <option value="Atlanta, Georgia" />
+                <option value="Columbus, Ohio" />
+                <option value="Salt Lake City, Utah" />
+                <option value="San Jose, California" />
+                <option value="Worldwide" />
+              </datalist>
+
+              <div className="flex flex-wrap items-center gap-1 mt-2">
+                {['Austin, TX', 'Denver, CO', 'Seattle, WA', 'Chicago, IL', 'New York, NY', 'Any'].map(city => (
+                  <button
+                    key={city}
+                    type="button"
+                    onClick={() => setLocation(city === 'Any' ? 'Any' : city.replace(', TX', ', Texas').replace(', CO', ', Colorado').replace(', WA', ', Washington').replace(', IL', ', Illinois').replace(', NY', ', New York'))}
+                    className="text-[11px] px-2 py-0.5 rounded bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-neutral-400 hover:text-neutral-200 transition-colors"
+                  >
+                    {city}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        {/* Deliverables & Niches */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label className="block text-xs font-medium text-neutral-300 mb-1">
+              Niches & Keywords (comma-separated)
+            </label>
+            <input
+              type="text"
+              value={nichesInput}
+              onChange={e => setNichesInput(e.target.value)}
+              className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-white text-xs focus:outline-none focus:border-blue-500"
+              placeholder="e.g. Pets, Sustainability, Dog Health, Austin"
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-medium text-neutral-300 mb-1">
+              Deliverables Required
+            </label>
+            <input
+              type="text"
+              value={deliverables}
+              onChange={e => setDeliverables(e.target.value)}
+              className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-white text-xs focus:outline-none focus:border-blue-500"
+              placeholder="e.g. 1 60s Reel/TikTok + 1 Story link"
+            />
+          </div>
+        </div>
+
+        {/* Submit Search Button */}
+        <div className="pt-1 flex justify-end">
+          <button
+            type="submit"
+            disabled={isLoading}
+            className="w-full sm:w-auto py-2.5 px-5 rounded-lg font-medium text-sm bg-blue-600 hover:bg-blue-500 text-white flex items-center justify-center gap-2 transition-colors disabled:opacity-50"
+          >
+            <Search className="w-4 h-4" />
+            <span>{isLoading ? 'Matching Creators...' : 'Find Matching Creators'}</span>
+          </button>
+        </div>
+
+      </form>
+
     </div>
   );
 };

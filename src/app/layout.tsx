@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'InfluencerConnect — AI Micro-Influencer Marketplace for Startups',
-  description: 'Connect small businesses and bootstrapped startups with authentic micro and nano-influencers using Gemini AI and RAG vector matching.',
+  title: 'InfluencerConnect — Micro-Influencer Marketplace for Startups',
+  description: 'Connect small businesses and startups with local micro and nano-influencers.',
 };
 
 export default function RootLayout({
@@ -13,7 +13,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark">
-      <body className="min-h-screen bg-slate-950 text-slate-100 antialiased selection:bg-purple-500 selection:text-white">
+      <body className="min-h-screen bg-neutral-950 text-neutral-100 antialiased selection:bg-blue-600 selection:text-white">
         {children}
       </body>
     </html>

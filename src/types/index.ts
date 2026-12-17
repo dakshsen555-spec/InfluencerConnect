@@ -6,6 +6,11 @@ export interface PlatformMetric {
   handle: string;
   url: string;
   followers: number;
+  following?: number;
+  subscribers?: number;
+  totalViews?: number;
+  avgViewsPerPost?: number;
+  postsCount?: number;
   avgLikes: number;
   avgComments?: number;
   engagementRate: number; // percentage, e.g. 4.8
@@ -21,6 +26,14 @@ export interface CreatorProfile {
   niches: string[];
   platforms: Partial<Record<PlatformType, PlatformMetric>>;
   totalReach: number;
+  followingCount?: number;
+  subscribersCount?: number;
+  totalViews?: number;
+  avgViewsPerPost?: number;
+  postsCount?: number;
+  isLiveRealWorld?: boolean;
+  sourcePlatform?: 'youtube' | 'bluesky' | 'github';
+  profileUrl?: string;
   avgEngagementRate: number;
   ratePerPost: number; // in USD
   barterAccepted: boolean;

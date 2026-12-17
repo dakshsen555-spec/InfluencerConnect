@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import { CreatorProfile, PlatformType } from '@/types';
-import { X, Sparkles, Plus, Check, DollarSign, UserPlus } from 'lucide-react';
+import { CreatorProfile } from '@/types';
+import { X, Plus } from 'lucide-react';
 import { localStore } from '@/lib/supabase';
 
 interface CreatorOnboardingModalProps {
@@ -28,7 +28,6 @@ export const CreatorOnboardingModal: React.FC<CreatorOnboardingModalProps> = ({
   const [contactEmail, setContactEmail] = useState('');
   const [topPostTitle, setTopPostTitle] = useState('');
   const [topPostTopic, setTopPostTopic] = useState('');
-  const [contentDescription, setContentDescription] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   if (!isOpen) return null;
@@ -67,7 +66,7 @@ export const CreatorOnboardingModal: React.FC<CreatorOnboardingModalProps> = ({
           topic: topPostTopic || 'Community lifestyle',
         },
       ],
-      contentDescription: contentDescription || bio,
+      contentDescription: bio,
       rating: 5.0,
       completedDeals: 0,
     };
@@ -78,27 +77,22 @@ export const CreatorOnboardingModal: React.FC<CreatorOnboardingModalProps> = ({
       setIsSubmitting(false);
       onCreatorAdded(newCreator);
       onClose();
-    }, 400);
+    }, 300);
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-xl bg-slate-900 border border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75">
+      <div className="relative w-full max-w-xl bg-neutral-900 border border-neutral-800 rounded-xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
         
         {/* Header */}
-        <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-950/60">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-cyan-600/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
-              <UserPlus className="w-5 h-5" />
-            </div>
-            <div>
-              <h3 className="font-bold text-white text-base">Creator Onboarding</h3>
-              <p className="text-xs text-slate-400">Register your profile to get matched with small business budgets</p>
-            </div>
+        <div className="px-6 py-4 border-b border-neutral-800 flex items-center justify-between bg-neutral-950">
+          <div>
+            <h3 className="font-semibold text-white text-base">Join as a Creator</h3>
+            <p className="text-xs text-neutral-400 mt-0.5">Add your profile to get matched with small business campaigns</p>
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition-colors"
+            className="w-8 h-8 rounded-lg hover:bg-neutral-800 text-neutral-400 hover:text-white flex items-center justify-center transition-colors"
           >
             <X className="w-4 h-4" />
           </button>
@@ -109,93 +103,93 @@ export const CreatorOnboardingModal: React.FC<CreatorOnboardingModalProps> = ({
           
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Full Name</label>
+              <label className="block text-xs font-medium text-neutral-300 mb-1">Full Name</label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={e => setName(e.target.value)}
                 placeholder="e.g. Samira Davis"
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-xs text-white focus:outline-none focus:border-blue-500"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Social Handle (@)</label>
+              <label className="block text-xs font-medium text-neutral-300 mb-1">Social Handle</label>
               <input
                 type="text"
                 required
                 value={username}
                 onChange={e => setUsername(e.target.value)}
                 placeholder="@samira_lifestyle"
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-xs text-white focus:outline-none focus:border-blue-500"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Location / City</label>
+              <label className="block text-xs font-medium text-neutral-300 mb-1">City / Location</label>
               <input
                 type="text"
                 required
                 value={location}
                 onChange={e => setLocation(e.target.value)}
                 placeholder="e.g. Austin, Texas"
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-xs text-white focus:outline-none focus:border-blue-500"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-300 mb-1">Contact Email</label>
+              <label className="block text-xs font-medium text-neutral-300 mb-1">Contact Email</label>
               <input
                 type="email"
                 required
                 value={contactEmail}
                 onChange={e => setContactEmail(e.target.value)}
                 placeholder="collabs@samira.com"
-                className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white focus:outline-none focus:ring-1 focus:ring-cyan-500"
+                className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-xs text-white focus:outline-none focus:border-blue-500"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Bio</label>
+            <label className="block text-xs font-medium text-neutral-300 mb-1">Bio</label>
             <textarea
               rows={2}
               required
               value={bio}
               onChange={e => setBio(e.target.value)}
               placeholder="Tell brands what you focus on and what your community loves..."
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white focus:outline-none focus:ring-1 focus:ring-cyan-500"
+              className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-xs text-white focus:outline-none focus:border-blue-500"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-300 mb-1">Niches (Comma-separated)</label>
+            <label className="block text-xs font-medium text-neutral-300 mb-1">Niches (comma-separated)</label>
             <input
               type="text"
               required
               value={niches}
               onChange={e => setNiches(e.target.value)}
               placeholder="e.g. Eco Home, Plant Care, Pets, Vegan"
-              className="w-full px-3 py-2 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white focus:outline-none focus:ring-1 focus:ring-cyan-500"
+              className="w-full px-3 py-2 bg-neutral-950 border border-neutral-800 rounded-lg text-xs text-white focus:outline-none focus:border-blue-500"
             />
           </div>
 
           {/* Metrics & Pricing Grid */}
-          <div className="grid grid-cols-3 gap-3 p-3 bg-slate-950/80 rounded-xl border border-slate-800">
+          <div className="grid grid-cols-3 gap-3 p-3 bg-neutral-950 rounded-lg border border-neutral-800">
             <div>
-              <label className="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Followers</label>
+              <label className="block text-[11px] font-medium text-neutral-400 mb-1">Followers</label>
               <input
                 type="number"
                 min={500}
                 max={100000}
                 value={followers}
                 onChange={e => setFollowers(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-white font-mono"
+                className="w-full px-2.5 py-1.5 bg-neutral-900 border border-neutral-700 rounded-md text-xs text-white tabular-nums"
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Engagement Rate (%)</label>
+              <label className="block text-[11px] font-medium text-neutral-400 mb-1">Engagement (%)</label>
               <input
                 type="number"
                 step="0.1"
@@ -203,70 +197,60 @@ export const CreatorOnboardingModal: React.FC<CreatorOnboardingModalProps> = ({
                 max={30}
                 value={engagementRate}
                 onChange={e => setEngagementRate(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-emerald-400 font-mono"
+                className="w-full px-2.5 py-1.5 bg-neutral-900 border border-neutral-700 rounded-md text-xs text-blue-400 tabular-nums"
               />
             </div>
             <div>
-              <label className="block text-[10px] uppercase font-semibold text-slate-400 mb-1">Rate per Post ($)</label>
+              <label className="block text-[11px] font-medium text-neutral-400 mb-1">Rate / post ($)</label>
               <input
                 type="number"
                 min={15}
                 max={500}
                 value={ratePerPost}
                 onChange={e => setRatePerPost(Number(e.target.value))}
-                className="w-full px-2.5 py-1.5 bg-slate-900 border border-slate-700 rounded-lg text-xs text-purple-300 font-mono"
+                className="w-full px-2.5 py-1.5 bg-neutral-900 border border-neutral-700 rounded-md text-xs text-white tabular-nums"
               />
             </div>
           </div>
 
-          {/* Barter check */}
-          <label className="flex items-center gap-2 cursor-pointer text-xs text-slate-300">
+          <label className="flex items-center gap-2 cursor-pointer text-xs text-neutral-300">
             <input
               type="checkbox"
               checked={barterAccepted}
               onChange={e => setBarterAccepted(e.target.checked)}
-              className="rounded accent-purple-500 w-4 h-4"
+              className="rounded accent-blue-500 w-4 h-4"
             />
-            <span>I accept free product barter / gifted exchange for micro-brands</span>
+            <span>I accept free product gifting / barter for small brands</span>
           </label>
 
-          {/* Recent Top Post for AI hook */}
-          <div className="p-3 bg-slate-950/60 rounded-xl border border-purple-500/20 space-y-2">
-            <span className="text-[11px] font-bold text-purple-300 block uppercase tracking-wider">
-              Recent Viral / High-Performing Content (Hooked by AI Pitcher)
+          {/* Recent Top Post */}
+          <div className="p-3 bg-neutral-950 rounded-lg border border-neutral-800 space-y-2">
+            <span className="text-xs font-medium text-neutral-300 block">
+              Recent Popular Post (optional)
             </span>
             <input
               type="text"
               value={topPostTitle}
               onChange={e => setTopPostTitle(e.target.value)}
-              placeholder="Video / Post title, e.g. Ranking 4 plant milks under $4"
-              className="w-full px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-xs text-white"
+              placeholder="Post title, e.g. Ranking 4 plant milks under $4"
+              className="w-full px-3 py-1.5 bg-neutral-900 border border-neutral-800 rounded-md text-xs text-white focus:outline-none focus:border-blue-500"
             />
             <input
               type="text"
               value={topPostTopic}
               onChange={e => setTopPostTopic(e.target.value)}
               placeholder="Topic, e.g. Eco nutrition & coffee pairings"
-              className="w-full px-3 py-1.5 bg-slate-900 border border-slate-800 rounded-lg text-xs text-white"
+              className="w-full px-3 py-1.5 bg-neutral-900 border border-neutral-800 rounded-md text-xs text-white focus:outline-none focus:border-blue-500"
             />
           </div>
 
           <button
             type="submit"
             disabled={isSubmitting}
-            className="w-full py-3 rounded-xl font-bold text-xs sm:text-sm bg-gradient-to-r from-cyan-600 to-teal-500 hover:from-cyan-500 hover:to-teal-400 text-white shadow-lg shadow-cyan-600/30 transition-all flex items-center justify-center gap-2"
+            className="w-full py-2.5 rounded-lg font-medium text-sm bg-blue-600 hover:bg-blue-500 text-white transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
           >
-            {isSubmitting ? (
-              <>
-                <Sparkles className="w-4 h-4 animate-spin" />
-                <span>Indexing with pgvector RAG...</span>
-              </>
-            ) : (
-              <>
-                <Plus className="w-4 h-4" />
-                <span>Join Marketplace & Start Receiving Deals</span>
-              </>
-            )}
+            <Plus className="w-4 h-4" />
+            <span>{isSubmitting ? 'Saving Profile...' : 'Create Creator Profile'}</span>
           </button>
 
         </form>

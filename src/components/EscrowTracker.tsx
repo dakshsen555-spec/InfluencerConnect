@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { Pitch, EscrowTransaction } from '@/types';
-import { ShieldCheck, CheckCircle2, Clock, ExternalLink, ArrowRight } from 'lucide-react';
+import { Pitch } from '@/types';
+import { ShieldCheck, CheckCircle2, Clock, ExternalLink } from 'lucide-react';
 import { localStore } from '@/lib/supabase';
 
 interface EscrowTrackerProps {
@@ -27,37 +27,37 @@ export const EscrowTracker: React.FC<EscrowTrackerProps> = ({ pitches, onUpdate 
   };
 
   return (
-    <div className="glass-panel rounded-2xl p-6 border border-slate-800 bg-slate-900/60 shadow-xl space-y-5">
+    <div className="bg-neutral-900 rounded-xl p-5 sm:p-6 border border-neutral-800 space-y-5">
       
       {/* Top Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-neutral-800">
         <div>
-          <h3 className="text-lg font-bold text-white flex items-center gap-2">
-            <ShieldCheck className="w-5 h-5 text-emerald-400" />
-            <span>Micro-Cash Escrow & Deliverables Hub</span>
+          <h3 className="text-base font-semibold text-white flex items-center gap-2">
+            <ShieldCheck className="w-4 h-4 text-blue-500" />
+            <span>Escrow &amp; Deliverables</span>
           </h3>
-          <p className="text-xs text-slate-400 mt-0.5">
-            Your startup budget is 100% protected. Creators receive payment only after you verify the published deliverable.
+          <p className="text-xs text-neutral-400 mt-0.5">
+            Funds are held in escrow and released to creators after you verify their published link.
           </p>
         </div>
 
-        {/* Financial Badges */}
+        {/* Financial Summary */}
         <div className="flex items-center gap-3">
-          <div className="bg-slate-950 px-3.5 py-1.5 rounded-xl border border-slate-800">
-            <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Locked in Escrow</span>
-            <span className="text-sm font-bold text-amber-400 font-mono">${totalInEscrow} USD</span>
+          <div className="bg-neutral-950 px-3.5 py-2 rounded-lg border border-neutral-800">
+            <span className="text-[11px] text-neutral-500 block">In Escrow</span>
+            <span className="text-sm font-semibold text-white tabular-nums">${totalInEscrow} USD</span>
           </div>
-          <div className="bg-slate-950 px-3.5 py-1.5 rounded-xl border border-slate-800">
-            <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Released Payouts</span>
-            <span className="text-sm font-bold text-emerald-400 font-mono">${totalReleased} USD</span>
+          <div className="bg-neutral-950 px-3.5 py-2 rounded-lg border border-neutral-800">
+            <span className="text-[11px] text-neutral-500 block">Released</span>
+            <span className="text-sm font-semibold text-blue-400 tabular-nums">${totalReleased} USD</span>
           </div>
         </div>
       </div>
 
       {/* Deliverable List */}
       {activePitches.length === 0 ? (
-        <div className="p-6 text-center rounded-xl bg-slate-950/40 border border-slate-800/60 text-xs text-slate-500">
-          No pitches sent yet. Select an influencer above and click "Generate AI Pitch" to initiate an escrow contract!
+        <div className="p-6 text-center rounded-lg bg-neutral-950 border border-neutral-800 text-xs text-neutral-500">
+          No pitches sent yet. Select a creator above and click &ldquo;Draft Pitch&rdquo; to start a campaign deal.
         </div>
       ) : (
         <div className="space-y-3">
@@ -68,24 +68,24 @@ export const EscrowTracker: React.FC<EscrowTrackerProps> = ({ pitches, onUpdate 
             return (
               <div
                 key={pitch.id}
-                className="p-4 rounded-xl bg-slate-950/70 border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs"
+                className="p-4 rounded-lg bg-neutral-950 border border-neutral-800 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs"
               >
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-white text-sm">{pitch.creatorName}</span>
-                    <span className="text-slate-500 font-mono">({pitch.creatorEmail})</span>
+                    <span className="font-semibold text-white text-sm">{pitch.creatorName}</span>
+                    <span className="text-neutral-500">({pitch.creatorEmail})</span>
                   </div>
-                  <p className="text-slate-400 mt-0.5">
-                    <strong>Campaign:</strong> {pitch.campaignTitle} • <strong>Deliverables:</strong> {pitch.deliverables}
+                  <p className="text-neutral-400 mt-0.5">
+                    <span className="font-medium text-neutral-300">Campaign:</span> {pitch.campaignTitle} &middot; <span className="font-medium text-neutral-300">Deliverables:</span> {pitch.deliverables}
                   </p>
                   {pitch.contentSubmissionUrl && (
-                    <div className="mt-1 flex items-center gap-1.5 text-cyan-400">
-                      <span>Submitted Link:</span>
+                    <div className="mt-1 flex items-center gap-1.5 text-blue-400">
+                      <span>Submitted link:</span>
                       <a
                         href={pitch.contentSubmissionUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="underline flex items-center gap-0.5 hover:text-cyan-300"
+                        className="underline flex items-center gap-0.5 hover:text-blue-300"
                       >
                         {pitch.contentSubmissionUrl}
                         <ExternalLink className="w-3 h-3" />
@@ -95,30 +95,30 @@ export const EscrowTracker: React.FC<EscrowTrackerProps> = ({ pitches, onUpdate 
                 </div>
 
                 <div className="flex items-center gap-3 self-end md:self-auto">
-                  <span className="font-bold font-mono text-emerald-400 text-sm">
-                    ${pitch.offeredAmount} USD
+                  <span className="font-semibold text-white text-sm tabular-nums">
+                    ${pitch.offeredAmount}
                   </span>
 
                   {hasSubmission && (
                     <button
                       onClick={() => handleRelease(pitch.id)}
-                      className="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md transition-all flex items-center gap-1"
+                      className="px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white transition-colors flex items-center gap-1"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
-                      <span>Approve & Release Funds</span>
+                      <span>Approve &amp; Release</span>
                     </button>
                   )}
 
                   {isCompleted && (
-                    <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-emerald-300 bg-emerald-950/60 border border-emerald-500/30 flex items-center gap-1">
-                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
-                      <span>Completed & Released</span>
+                    <span className="px-2.5 py-1 rounded-md text-[11px] font-medium text-blue-300 bg-blue-950/60 border border-blue-800/60 flex items-center gap-1">
+                      <CheckCircle2 className="w-3 h-3" />
+                      <span>Completed</span>
                     </span>
                   )}
 
                   {!hasSubmission && !isCompleted && (
-                    <span className="px-2.5 py-1 rounded-md text-[11px] font-semibold text-amber-300 bg-amber-950/60 border border-amber-500/30 flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-amber-400" />
+                    <span className="px-2.5 py-1 rounded-md text-[11px] font-medium text-neutral-300 bg-neutral-900 border border-neutral-700 flex items-center gap-1">
+                      <Clock className="w-3 h-3" />
                       <span className="capitalize">{pitch.status.replace('_', ' ')}</span>
                     </span>
                   )}

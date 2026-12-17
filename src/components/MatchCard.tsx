@@ -2,152 +2,171 @@
 
 import React, { useState } from 'react';
 import { CreatorMatch, Campaign } from '@/types';
-import { Sparkles, Star, MapPin, CheckCircle2, ChevronDown, ChevronUp, DollarSign, ArrowUpRight, Play, MessageSquarePlus } from 'lucide-react';
+import { Star, MapPin, ChevronDown, ChevronUp, Play, MessageSquarePlus, GitCompare, Check, ExternalLink } from 'lucide-react';
 
 interface MatchCardProps {
   match: CreatorMatch;
   campaign: Campaign;
   onOpenPitch: (match: CreatorMatch) => void;
+  isCompared?: boolean;
+  onToggleCompare?: (creator: CreatorMatch['creator']) => void;
 }
 
-export const MatchCard: React.FC<MatchCardProps> = ({ match, campaign, onOpenPitch }) => {
+export const MatchCard: React.FC<MatchCardProps> = ({
+  match,
+  onOpenPitch,
+  isCompared = false,
+  onToggleCompare,
+}) => {
   const [showBreakdown, setShowBreakdown] = useState(false);
   const { creator, score } = match;
 
-  // Determine color scheme based on match score
-  const getScoreColor = (total: number) => {
-    if (total >= 85) return 'from-emerald-500 to-teal-400 text-emerald-300 border-emerald-500/40 bg-emerald-950/40';
-    if (total >= 70) return 'from-cyan-500 to-blue-400 text-cyan-300 border-cyan-500/40 bg-cyan-950/40';
-    return 'from-purple-500 to-indigo-400 text-purple-300 border-purple-500/40 bg-purple-950/40';
+  const getScoreBadgeStyle = (total: number) => {
+    if (total >= 85) return 'text-blue-300 bg-blue-950/70 border-blue-700/60';
+    if (total >= 70) return 'text-blue-400 bg-neutral-950 border-neutral-700';
+    return 'text-neutral-300 bg-neutral-950 border-neutral-800';
   };
 
   const topPost = creator.recentTopPosts[0];
 
   return (
-    <div className="glass-panel glass-panel-hover rounded-2xl p-5 sm:p-6 border border-slate-800 bg-slate-900/70 flex flex-col justify-between relative group">
+    <div className="bg-neutral-900 rounded-xl p-5 border border-neutral-800 hover:border-neutral-700 transition-colors flex flex-col justify-between">
       
-      {/* Top Section: Avatar, Details & Match Score */}
       <div>
-        
-        <div className="flex items-start justify-between gap-3 mb-4">
+        {/* Header: Avatar, Name, Score */}
+        <div className="flex items-start justify-between gap-3 mb-3.5">
           
-          <div className="flex items-center gap-3">
-            <img
-              src={creator.avatarUrl}
-              alt={creator.name}
-              className="w-13 h-13 rounded-full object-cover border-2 border-slate-700 group-hover:border-purple-500/60 transition-colors shadow-md"
-            />
-            <div>
+          <div className="flex items-center gap-3 min-w-0">
+            {creator.avatarUrl ? (
+              <img
+                src={creator.avatarUrl}
+                alt={creator.name}
+                className="w-12 h-12 rounded-full object-cover border border-neutral-700 flex-shrink-0"
+              />
+            ) : (
+              <div className="w-12 h-12 rounded-full bg-blue-600/20 border border-blue-800 flex items-center justify-center text-blue-400 font-semibold text-sm flex-shrink-0">
+                {creator.name.slice(0, 2).toUpperCase()}
+              </div>
+            )}
+            <div className="min-w-0">
               <div className="flex items-center gap-1.5">
-                <h3 className="font-bold text-white text-base leading-tight">{creator.name}</h3>
+                <h3 className="font-semibold text-white text-sm truncate">{creator.name}</h3>
+                {creator.profileUrl && (
+                  <a
+                    href={creator.profileUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    title="Open real profile"
+                    className="text-neutral-400 hover:text-blue-400 flex-shrink-0"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                )}
                 {creator.rating && (
-                  <span className="flex items-center text-[11px] font-semibold text-amber-400 bg-amber-400/10 px-1.5 py-0.5 rounded">
-                    <Star className="w-3 h-3 fill-amber-400 mr-0.5" />
+                  <span className="flex items-center text-[11px] font-medium text-amber-400 bg-neutral-950 border border-neutral-800 px-1.5 py-0.5 rounded flex-shrink-0">
+                    <Star className="w-3 h-3 fill-amber-400 text-amber-400 mr-0.5" />
                     {creator.rating}
                   </span>
                 )}
               </div>
-              <p className="text-xs text-slate-400 font-mono">@{creator.username}</p>
-              <div className="flex items-center gap-1 text-[11px] text-slate-400 mt-0.5">
-                <MapPin className="w-3 h-3 text-slate-500" />
-                <span>{creator.location}</span>
+              <p className="text-xs text-neutral-400 truncate">@{creator.username}</p>
+              <div className="flex items-center gap-1 text-[11px] text-neutral-400 mt-0.5">
+                <MapPin className="w-3 h-3 text-neutral-500 flex-shrink-0" />
+                <span className="truncate">{creator.location}</span>
                 {score.locationScore >= 75 && (
-                  <span className="ml-1 text-[10px] font-bold px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                    Target Match
+                  <span className="ml-1 text-[10px] font-medium px-1.5 py-0.2 rounded bg-blue-950/70 text-blue-300 border border-blue-800/60 flex-shrink-0">
+                    Local
                   </span>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Composite Match Badge */}
           <div className="text-right flex-shrink-0">
-            <div className={`px-3 py-1.5 rounded-xl border font-bold text-xs flex items-center gap-1.5 ${getScoreColor(score.totalScore)}`}>
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>{score.totalScore}% Match</span>
+            <div className={`px-2.5 py-1 rounded-md border font-semibold text-xs tabular-nums ${getScoreBadgeStyle(score.totalScore)}`}>
+              {score.totalScore}% match
             </div>
             <button
               onClick={() => setShowBreakdown(!showBreakdown)}
-              className="text-[10px] text-slate-400 hover:text-slate-200 mt-1 flex items-center justify-end w-full gap-0.5 font-medium transition-colors"
+              className="text-[11px] text-neutral-400 hover:text-neutral-200 mt-1 inline-flex items-center gap-0.5 transition-colors"
             >
-              <span>Score analysis</span>
+              <span>Details</span>
               {showBreakdown ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
             </button>
           </div>
 
         </div>
 
-        {/* Score Breakdown Modal / Drawer (if expanded) */}
+        {/* Score Breakdown Drawer */}
         {showBreakdown && (
-          <div className="mb-4 p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 text-xs space-y-2 animate-fadeIn">
-            <div className="font-semibold text-slate-300 text-[11px] uppercase tracking-wider mb-1 flex items-center justify-between">
-              <span>RAG Match Scoring Breakdown</span>
-              <span className="text-purple-400 font-mono">Vector Cosine + Heuristics</span>
+          <div className="mb-3.5 p-3 rounded-lg bg-neutral-950 border border-neutral-800 text-xs space-y-2">
+            <div className="font-medium text-neutral-300 text-[11px]">
+              Match Breakdown
             </div>
             
             <div className="space-y-1.5">
               <div>
-                <div className="flex justify-between text-[11px] text-slate-400 mb-0.5">
-                  <span>Semantic Relevance (Cosine Similarity)</span>
-                  <span className="text-slate-200 font-mono">{score.semanticScore}%</span>
+                <div className="flex justify-between text-[11px] text-neutral-400 mb-0.5">
+                  <span>Content relevance</span>
+                  <span className="font-medium text-neutral-200 tabular-nums">{score.semanticScore}%</span>
                 </div>
-                <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-purple-500 h-full rounded-full" style={{ width: `${score.semanticScore}%` }} />
-                </div>
-              </div>
-
-              <div>
-                <div className="flex justify-between text-[11px] text-slate-400 mb-0.5">
-                  <span>Niche & Keyword Alignment</span>
-                  <span className="text-slate-200 font-mono">{score.nicheAlignment}%</span>
-                </div>
-                <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-cyan-500 h-full rounded-full" style={{ width: `${score.nicheAlignment}%` }} />
+                <div className="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
+                  <div className="bg-blue-500 h-full rounded-full" style={{ width: `${score.semanticScore}%` }} />
                 </div>
               </div>
 
               <div>
-                <div className="flex justify-between text-[11px] text-slate-400 mb-0.5">
-                  <span>Budget Compatibility ($ vs ask)</span>
-                  <span className="text-slate-200 font-mono">{score.budgetCompatibility}%</span>
+                <div className="flex justify-between text-[11px] text-neutral-400 mb-0.5">
+                  <span>Niche alignment</span>
+                  <span className="font-medium text-neutral-200 tabular-nums">{score.nicheAlignment}%</span>
                 </div>
-                <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-emerald-500 h-full rounded-full" style={{ width: `${score.budgetCompatibility}%` }} />
+                <div className="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
+                  <div className="bg-blue-400 h-full rounded-full" style={{ width: `${score.nicheAlignment}%` }} />
                 </div>
               </div>
 
               <div>
-                <div className="flex justify-between text-[11px] text-slate-400 mb-0.5">
-                  <span>Location Alignment ({creator.location})</span>
-                  <span className="text-slate-200 font-mono">{score.locationScore ?? 100}%</span>
+                <div className="flex justify-between text-[11px] text-neutral-400 mb-0.5">
+                  <span>Budget fit</span>
+                  <span className="font-medium text-neutral-200 tabular-nums">{score.budgetCompatibility}%</span>
                 </div>
-                <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div className="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
+                  <div className="bg-blue-600 h-full rounded-full" style={{ width: `${score.budgetCompatibility}%` }} />
+                </div>
+              </div>
+
+              <div>
+                <div className="flex justify-between text-[11px] text-neutral-400 mb-0.5">
+                  <span>Location fit</span>
+                  <span className="font-medium text-neutral-200 tabular-nums">{score.locationScore ?? 100}%</span>
+                </div>
+                <div className="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
                   <div
-                    className={`${(score.locationScore ?? 100) >= 75 ? 'bg-emerald-400' : 'bg-slate-500'} h-full rounded-full`}
+                    className={`${(score.locationScore ?? 100) >= 75 ? 'bg-blue-500' : 'bg-neutral-600'} h-full rounded-full`}
                     style={{ width: `${score.locationScore ?? 100}%` }}
                   />
                 </div>
               </div>
 
               <div>
-                <div className="flex justify-between text-[11px] text-slate-400 mb-0.5">
-                  <span>Engagement Boost ({creator.avgEngagementRate}% ER)</span>
-                  <span className="text-slate-200 font-mono">{score.engagementBoost}%</span>
+                <div className="flex justify-between text-[11px] text-neutral-400 mb-0.5">
+                  <span>Engagement ({creator.avgEngagementRate}%)</span>
+                  <span className="font-medium text-neutral-200 tabular-nums">{score.engagementBoost}%</span>
                 </div>
-                <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                  <div className="bg-amber-500 h-full rounded-full" style={{ width: `${score.engagementBoost}%` }} />
+                <div className="w-full bg-neutral-800 h-1.5 rounded-full overflow-hidden">
+                  <div className="bg-blue-400 h-full rounded-full" style={{ width: `${score.engagementBoost}%` }} />
                 </div>
               </div>
             </div>
 
-            <p className="text-[11px] text-slate-400 pt-1 italic border-t border-slate-800/80">
-              "{score.matchReason}"
+            <p className="text-[11px] text-neutral-400 pt-1.5 border-t border-neutral-800">
+              {score.matchReason}
             </p>
           </div>
         )}
 
         {/* Bio */}
-        <p className="text-xs text-slate-300 line-clamp-2 mb-3 leading-relaxed">
+        <p className="text-xs text-neutral-300 line-clamp-2 mb-3 leading-relaxed">
           {creator.bio}
         </p>
 
@@ -156,61 +175,63 @@ export const MatchCard: React.FC<MatchCardProps> = ({ match, campaign, onOpenPit
           {creator.niches.map((niche, idx) => (
             <span
               key={idx}
-              className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-800/90 text-slate-300 border border-slate-700/60"
+              className="text-[11px] px-2 py-0.5 rounded bg-neutral-950 border border-neutral-800 text-neutral-300"
             >
               {niche}
             </span>
           ))}
           {creator.barterAccepted && (
-            <span className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-              🎁 Barter/Gift Welcome
+            <span className="text-[11px] px-2 py-0.5 rounded bg-blue-950/60 text-blue-300 border border-blue-800/60">
+              Barter welcome
             </span>
           )}
         </div>
 
-        {/* Social Platforms Stats Bar */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 p-2.5 rounded-xl bg-slate-950/60 border border-slate-800/80 mb-3.5">
-          
+        {/* Stats Bar */}
+        <div className="grid grid-cols-3 gap-2 p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 mb-3.5">
           <div>
-            <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Total Reach</span>
-            <span className="text-xs font-bold text-white font-mono">
-              {creator.totalReach.toLocaleString()}
+            <span className="text-[11px] text-neutral-500 block">
+              {creator.subscribersCount !== undefined ? 'Subscribers' : 'Followers'}
+            </span>
+            <span className="text-xs font-semibold text-white tabular-nums">
+              {(creator.subscribersCount ?? creator.totalReach).toLocaleString()}
             </span>
           </div>
-
           <div>
-            <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Avg Engagement</span>
-            <span className="text-xs font-bold text-emerald-400 font-mono">
-              {creator.avgEngagementRate}%
+            <span className="text-[11px] text-neutral-500 block">
+              {creator.totalViews !== undefined ? 'Total Views' : 'Following'}
+            </span>
+            <span className="text-xs font-semibold text-blue-400 tabular-nums">
+              {creator.totalViews !== undefined
+                ? creator.totalViews.toLocaleString()
+                : creator.followingCount !== undefined
+                ? creator.followingCount.toLocaleString()
+                : '—'}
             </span>
           </div>
-
-          <div className="col-span-2 sm:col-span-1">
-            <span className="text-[10px] uppercase tracking-wider text-slate-500 block">Rate / Deliverable</span>
-            <span className="text-xs font-bold text-purple-300 font-mono">
-              ${creator.ratePerPost} USD
+          <div>
+            <span className="text-[11px] text-neutral-500 block">Rate / post</span>
+            <span className="text-xs font-semibold text-white tabular-nums">
+              ${creator.ratePerPost}
             </span>
           </div>
-
         </div>
 
-        {/* Recent Top Post (What the AI will hook!) */}
+        {/* Recent Top Post */}
         {topPost && (
-          <div className="p-2.5 rounded-xl bg-purple-950/20 border border-purple-500/20 mb-4 flex items-start gap-2.5">
-            <div className="w-6 h-6 rounded-lg bg-purple-500/20 flex items-center justify-center flex-shrink-0 mt-0.5 text-purple-400">
-              <Play className="w-3 h-3 fill-purple-400" />
-            </div>
-            <div className="text-xs">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-purple-400 block">
-                Recent Viral Content:
+          <div className="p-2.5 rounded-lg bg-neutral-950 border border-neutral-800 mb-4 flex items-start gap-2">
+            <Play className="w-3.5 h-3.5 text-blue-500 flex-shrink-0 mt-0.5" />
+            <div className="text-xs min-w-0">
+              <span className="text-[11px] font-medium text-neutral-500 block">
+                Recent post
               </span>
-              <p className="text-slate-200 font-medium text-[11px] leading-snug">
-                "{topPost.title}"
+              <p className="text-neutral-200 font-medium text-xs leading-snug truncate">
+                &ldquo;{topPost.title}&rdquo;
               </p>
-              <div className="flex items-center gap-2 mt-0.5 text-[10px] text-slate-400">
+              <div className="flex items-center gap-1.5 mt-0.5 text-[11px] text-neutral-500">
                 <span>{topPost.viewsOrLikes}</span>
-                <span>•</span>
-                <span className="italic">{topPost.topic}</span>
+                <span>&middot;</span>
+                <span className="truncate">{topPost.topic}</span>
               </div>
             </div>
           </div>
@@ -219,19 +240,35 @@ export const MatchCard: React.FC<MatchCardProps> = ({ match, campaign, onOpenPit
       </div>
 
       {/* Action Footer */}
-      <div className="pt-2 border-t border-slate-800/80 flex items-center justify-between gap-3">
-        <div className="text-[11px] text-slate-400">
-          <span className="text-slate-500">Deals completed:</span>{' '}
-          <span className="font-semibold text-slate-300">{creator.completedDeals || 12}</span>
+      <div className="pt-3 border-t border-neutral-800 flex items-center justify-between gap-2">
+        <div className="text-xs text-neutral-400">
+          {creator.completedDeals || 12} deals
         </div>
 
-        <button
-          onClick={() => onOpenPitch(match)}
-          className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-md shadow-purple-600/30 transition-all transform active:scale-95"
-        >
-          <Sparkles className="w-3.5 h-3.5 text-amber-300" />
-          <span>Generate AI Pitch</span>
-        </button>
+        <div className="flex items-center gap-2">
+          {onToggleCompare && (
+            <button
+              type="button"
+              onClick={() => onToggleCompare(creator)}
+              className={`flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium border transition-colors ${
+                isCompared
+                  ? 'bg-blue-600/20 border-blue-500 text-blue-300'
+                  : 'bg-neutral-950 border-neutral-800 text-neutral-300 hover:border-neutral-700'
+              }`}
+            >
+              {isCompared ? <Check className="w-3.5 h-3.5" /> : <GitCompare className="w-3.5 h-3.5" />}
+              <span>{isCompared ? 'Selected' : 'Compare'}</span>
+            </button>
+          )}
+
+          <button
+            onClick={() => onOpenPitch(match)}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-blue-600 hover:bg-blue-500 text-white transition-colors"
+          >
+            <MessageSquarePlus className="w-3.5 h-3.5" />
+            <span>Draft Pitch</span>
+          </button>
+        </div>
       </div>
 
     </div>

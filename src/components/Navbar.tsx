@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { UserRole } from '@/types';
-import { Sparkles, Building2, UserCheck, ShieldCheck, Database, PlusCircle } from 'lucide-react';
+import { Building2, UserCheck, ShieldCheck, Plus } from 'lucide-react';
 
 interface NavbarProps {
   currentRole: UserRole;
@@ -18,50 +18,49 @@ export const Navbar: React.FC<NavbarProps> = ({
   activePitchesCount,
 }) => {
   return (
-    <header className="sticky top-0 z-50 glass-panel border-b border-slate-800 bg-slate-950/80 backdrop-blur-md">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+    <header className="sticky top-0 z-40 bg-neutral-950 border-b border-neutral-800">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
         
         {/* Brand */}
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-600 via-indigo-600 to-cyan-400 flex items-center justify-center shadow-lg shadow-purple-500/20">
-            <Sparkles className="w-5 h-5 text-white" />
+        <div className="flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-bold text-sm">
+            IC
           </div>
           <div>
-            <div className="flex items-center gap-2">
-              <span className="font-bold text-lg tracking-tight text-white">Influencer<span className="text-purple-400">Connect</span></span>
-              <span className="text-[10px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/30">
-                RAG + Gemini AI
-              </span>
-            </div>
-            <p className="text-xs text-slate-400 hidden sm:block">Micro-influencer discovery for small businesses & startups</p>
+            <span className="font-semibold text-base tracking-tight text-white">
+              Influencer<span className="text-blue-500">Connect</span>
+            </span>
+            <p className="text-[11px] text-neutral-400 hidden sm:block leading-none mt-0.5">
+              Micro-influencer marketplace for small businesses
+            </p>
           </div>
         </div>
 
-        {/* Center: Role Switcher Tabs */}
-        <div className="flex items-center bg-slate-900/90 p-1 rounded-xl border border-slate-800 shadow-inner">
+        {/* Center: Role Switcher */}
+        <div className="flex items-center bg-neutral-900 p-1 rounded-lg border border-neutral-800">
           <button
             onClick={() => onRoleChange('business')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors ${
               currentRole === 'business'
-                ? 'bg-purple-600 text-white shadow-md shadow-purple-600/30'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-blue-600 text-white'
+                : 'text-neutral-400 hover:text-neutral-100'
             }`}
           >
             <Building2 className="w-4 h-4" />
-            <span>Small Business</span>
+            <span>For Businesses</span>
           </button>
           <button
             onClick={() => onRoleChange('creator')}
-            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all relative ${
+            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs sm:text-sm font-medium transition-colors ${
               currentRole === 'creator'
-                ? 'bg-cyan-600 text-white shadow-md shadow-cyan-600/30'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+                ? 'bg-blue-600 text-white'
+                : 'text-neutral-400 hover:text-neutral-100'
             }`}
           >
             <UserCheck className="w-4 h-4" />
             <span>Creator Studio</span>
             {activePitchesCount > 0 && (
-              <span className="w-5 h-5 flex items-center justify-center text-[10px] font-bold rounded-full bg-amber-400 text-slate-950 animate-pulse">
+              <span className="ml-0.5 px-1.5 py-0.5 text-[10px] font-semibold rounded-full bg-blue-500 text-white leading-none">
                 {activePitchesCount}
               </span>
             )}
@@ -69,19 +68,19 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-2 sm:gap-3">
+        <div className="flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-1.5 text-xs text-neutral-400">
+            <ShieldCheck className="w-4 h-4 text-blue-500" />
+            <span>Escrow protected</span>
+          </div>
+
           <button
             onClick={onOpenCreatorOnboarding}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-purple-500/40 text-purple-300 bg-purple-950/40 hover:bg-purple-900/50 hover:border-purple-400 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-neutral-700 text-neutral-200 bg-neutral-900 hover:bg-neutral-800 transition-colors"
           >
-            <PlusCircle className="w-3.5 h-3.5" />
+            <Plus className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Join as</span> Creator
           </button>
-
-          <div className="hidden lg:flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] text-emerald-400 bg-emerald-950/40 border border-emerald-500/20">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Escrow Protected</span>
-          </div>
         </div>
 
       </div>
